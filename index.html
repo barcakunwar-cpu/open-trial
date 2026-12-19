@@ -110,6 +110,18 @@ details p{color:var(--muted);margin:8px 0 0;font-size:14px}
 footer{padding:26px 0 38px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:780px){.hero,.form{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.safe{grid-template-columns:1fr}}
 @media (max-width:480px){.steps{grid-template-columns:1fr}}
+.social-bar{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.s-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.s-btn.active{background:#16a34a;border-color:#16a34a;color:#fff}
+.s-btn.friend.active{background:#2563eb;border-color:#2563eb}
+.comments-wrap{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.comments-list{max-height:170px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.c-item{background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;font-size:13px}
+.c-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:12px;opacity:.85}
+.c-add{background:none;border:none;color:#60a5fa;font-size:12px;cursor:pointer;padding:0}
+.c-form{display:flex;gap:6px;flex-wrap:wrap}
+.c-form input{flex:1;min-width:110px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 10px;color:#fff;font-size:13px}
+
 </style>
 </head>
 <body>
@@ -281,7 +293,18 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:14px;border-top:1px soli
       </select>
     </div>
     <p class="bio" id="vm-bio" style="margin:0"></p>
-  </div>
+  <div class="social-bar">
+  <button type="button" class="s-btn" id="vm-like">Like (<span id="vm-like-count">0</span>)</button>
+  <button type="button" class="s-btn friend" id="vm-friend">+ Add Friend</button>
+</div>
+
+<div class="comments-wrap">
+  <div id="vm-comments" class="comments-list"></div>
+  <form id="vm-comment-form" class="c-form">
+    <input type="text" id="vm-c-name" placeholder="Your name (e.g. Marco)" maxlength="24">
+    <input type="text" id="vm-c-text" placeholder="Write a comment or ask about a trial..." required maxlength="240">
+    <button type="submit" class="s-btn active">Post</button>
+  </form>
 </div>
 
 <!-- Report Scam Modal -->
@@ -386,7 +409,7 @@ function openVideoModal(idx){
   $("vm-title").textContent=p.n;
   $("vm-meta").textContent=p.p+" · "+p.a+" · "+p.c+(p.t?" · "+p.t:"");
   $("vm-bio").textContent=p.b;
-  renderVideoPlayer(p.vid);
+  renderVideoPlayer(p.vid);renderSocial(idx);
   $("vid-modal").classList.add("open");
 }
 $("vm-close").onclick=closeVideoModal;
@@ -536,6 +559,81 @@ $("lang").onchange=function(){
 };
 
 renderChips();renderGrid();
+  var SOCIAL_KEY = "open_trial_social_v1";
+function loadSocial(){
+  try{ return JSON.parse(localStorage.getItem(SOCIAL_KEY)) || {likes:{},friends:{},comments:{}}; }
+  catch(e){ return {likes:{},friends:{},comments:{}}; }
+}
+function saveSocial(data){ localStorage.setItem(SOCIAL_KEY, JSON.stringify(data)); }
+
+function renderSocial(idx){
+  var p = players[idx]; if(!p) return;
+  var db = loadSocial();
+  var liked = !!db.likes[idx];
+  var likeCount = (p.likes || 0) + (liked ? 1 : 0);
+
+  $("vm-like").classList.toggle("active", liked);
+  $("vm-like").innerHTML = (liked ? "Liked" : "Like") + ' (<span id="vm-like-count">' + likeCount + '</span>)';
+
+  var isFriend = !!db.friends[p.n];
+  $("vm-friend").classList.toggle("active", isFriend);
+  $("vm-friend").textContent = isFriend ? "✓ Friends" : "+ Add Friend";
+
+  var list = db.comments[idx] || [];
+  var box = $("vm-comments");
+  if(!list.length){
+    box.innerHTML = '<div style="font-size:12px;opacity:.65;padding:4px 0">No comments yet. Say hello or drop feedback!</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(c){
+    var added = !!db.friends[c.name];
+    return '<div class="c-item">' +
+      '<div class="c-head"><strong>' + c.name + '</strong>' +
+      '<button type="button" class="c-add" data-user="' + c.name + '">' + (added ? "✓ Friends" : "+ Add friend") + '</button></div>' +
+      '<div>' + c.text + '</div>' +
+    '</div>';
+  }).join("");
+
+  box.querySelectorAll(".c-add").forEach(function(btn){
+    btn.onclick = function(){
+      var user = this.getAttribute("data-user");
+      var d = loadSocial();
+      d.friends[user] = !d.friends[user];
+      saveSocial(d);
+      renderSocial(activeIdx);
+    };
+  });
+}
+
+$("vm-like").onclick = function(){
+  if(activeIdx === null || activeIdx === undefined) return;
+  var db = loadSocial();
+  db.likes[activeIdx] = !db.likes[activeIdx];
+  saveSocial(db);
+  renderSocial(activeIdx);
+};
+
+$("vm-friend").onclick = function(){
+  var p = players[activeIdx]; if(!p) return;
+  var db = loadSocial();
+  db.friends[p.n] = !db.friends[p.n];
+  saveSocial(db);
+  renderSocial(activeIdx);
+};
+
+$("vm-comment-form").onsubmit = function(e){
+  e.preventDefault();
+  if(activeIdx === null || activeIdx === undefined) return;
+  var name = ($("vm-c-name").value || "Player").trim();
+  var text = $("vm-c-text").value.trim();
+  if(!text) return;
+  var db = loadSocial();
+  if(!db.comments[activeIdx]) db.comments[activeIdx] = [];
+  db.comments[activeIdx].unshift({name: name.replace(/</g,"&lt;"), text: text.replace(/</g,"&lt;")});
+  saveSocial(db);
+  $("vm-c-text").value = "";
+  renderSocial(activeIdx);
+};
 </script>
 </body>
 </html>
