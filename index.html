@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Trial – Football talent, seen directly</title>
+<meta name="description" content="Post your best minutes, build your profile, and get seen by verified clubs overseas. No agent fees, no pay-to-trial scams.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F3F5EE;--ink:#10231B;--card:#FFFFFF;--line:#D5DBCB;--muted:#4F6157;--pitch:#1E6B43;--pitch2:#165233;--flood:#F2C94C;--floodink:#10231B;--danger:#B42318;--dangerbg:#FEE4E2;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1712;--ink:#E8EFE6;--card:#14241B;--line:#25382D;--muted:#9DB0A3;--danger:#F97066;--dangerbg:#3A1412}}
+:root[data-theme="dark"]{--bg:#0C1712;--ink:#E8EFE6;--card:#14241B;--line:#25382D;--muted:#9DB0A3;--danger:#F97066;--dangerbg:#3A1412}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Familjen Grotesk","Public Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{font:700 22px "Familjen Grotesk",sans-serif;letter-spacing:-.02em;display:flex;align-items:center}
+.logo i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--flood);margin-right:9px;box-shadow:0 0 0 3px var(--pitch)}
+.hdr-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hdr-right select{width:auto;margin:0;padding:8px 10px;font-size:14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{font:600 14px "Public Sans",sans-serif;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.flood{background:var(--flood);color:var(--floodink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 13px;font-size:13px}
+.btn.danger{background:var(--dangerbg);color:var(--danger);border:1px solid var(--danger)}
+:focus-visible{outline:3px solid var(--flood);outline-offset:2px}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:28px 0 48px}
+.hero h1{font-size:clamp(36px,6.5vw,62px);letter-spacing:-.02em}
+.hero p{font-size:17px;color:var(--muted);max-width:46ch;margin:16px 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+.pitch{position:relative;background:repeating-linear-gradient(90deg,var(--pitch) 0 34px,var(--pitch2) 34px 68px);overflow:hidden;cursor:pointer;display:block;width:100%;border:0;padding:0;text-align:left}
+.pitch::before{content:"";position:absolute;inset:10% 8%;border:2px solid rgba(255,255,255,.5);border-radius:2px;pointer-events:none}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:52px;height:52px;border-radius:50%;background:var(--flood);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .15s}
+.pitch:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.play::after{content:"";border-left:15px solid var(--floodink);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.dur{position:absolute;right:10px;bottom:8px;z-index:2;background:rgba(0,0,0,.68);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.tag-vid{position:absolute;left:10px;top:10px;z-index:2;background:rgba(16,35,27,.8);color:var(--flood);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card .pitch{aspect-ratio:16/9}
+.card .body{padding:15px 16px 16px}
+.name{font:700 20px "Familjen Grotesk",sans-serif}
+.meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.stats{display:flex;gap:18px;font-size:13px;margin:10px 0 12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.stats b{display:block;font:700 18px "Familjen Grotesk",sans-serif;color:var(--ink)}
+.bio{font-size:14px;margin:0 0 14px;color:var(--ink)}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+section{padding:40px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:58ch;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0;list-style:none;counter-reset:s;margin:0}
+.steps li{counter-increment:s;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pitch);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.steps b{display:block;font:700 17px "Familjen Grotesk",sans-serif;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:14px}
+
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font:600 14px "Public Sans",sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 13px "Public Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.count{margin-left:auto;font-weight:600;font-size:14px;color:var(--pitch)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;align-items:end}
+.filters label{font-weight:500;font-size:13px}
+
+.form{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+label{font-size:14px;font-weight:600;display:block}
+input,select,textarea{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 15px "Public Sans",sans-serif}
+textarea{min-height:80px;resize:vertical}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--flood);color:var(--floodink);margin:0 5px 6px 0}
+.badge.g{background:var(--pitch);color:#fff}
+.badge.m{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--pitch);width:0;transition:width .25s}
+.ck{list-style:none;padding:0;margin:8px 0 0;font-size:14px;color:var(--muted)}
+.ck .ok{color:var(--ink);font-weight:600}
+.warn{background:var(--dangerbg);color:var(--danger);padding:10px 12px;border-radius:10px;font-size:14px;margin:6px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.msg{padding:11px 14px;border-radius:14px;max-width:85%;margin:8px 0;background:var(--card);border:1px solid var(--line);font-size:14px}
+.msg.me{margin-left:auto;background:var(--pitch);color:#fff;border-color:var(--pitch)}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin:8px 0 0;font-size:14px}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.club{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.safe{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.safe div{padding:16px;border-left:4px solid var(--flood);background:var(--card);border-radius:0 12px 12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.safe b{display:block;font:700 17px "Familjen Grotesk",sans-serif;margin-bottom:4px}
+.safe span{color:var(--muted);font-size:14px}
+
+.modal-bg{position:fixed;inset:0;background:rgba(10,18,14,.75);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-bg[hidden]{display:none}
+.modal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:20px}
+.modal-hdr{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+.vid-box{background:#09110D;border-radius:12px;overflow:hidden;aspect-ratio:16/9;position:relative;display:grid;place-items:center;margin-bottom:12px}
+.vid-box video,.vid-box iframe{width:100%;height:100%;border:0;object-fit:contain}
+.vid-placeholder{text-align:center;color:#E8EFE6;padding:20px}
+.vid-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.on{opacity:1}
+footer{padding:26px 0 38px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:780px){.hero,.form{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.safe{grid-template-columns:1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i></i>Open Trial</div>
+    <div class="hdr-right">
+      <button class="btn ghost sm" id="theme-btn" type="button">Theme</button>
+      <select id="lang" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="pt">PT</option>
+        <option value="fr">FR</option>
+      </select>
+      <button class="btn ghost sm" id="share-site" type="button">Share</button>
+      <a class="btn flood sm" href="#try" data-go="create">Build profile</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Let the clips do the talking.</h1>
+      <p>Post your best minutes, build your profile, and get seen by verified clubs overseas. No agent fees, no pay-to-trial scams, no middleman.</p>
+      <div class="cta">
+        <a class="btn flood" href="#try" data-go="create">Build my profile</a>
+        <a class="btn ghost" href="#try" data-go="discover">Browse as a club</a>
+      </div>
+    </div>
+    <div class="card">
+      <button class="pitch" style="aspect-ratio:16/10" onclick="openVideoModal(0)">
+        <span class="tag-vid">Featured Clip</span>
+        <span class="play"></span>
+        <span class="dur">0:48</span>
+      </button>
+      <div class="body">
+        <div class="name">Kwame Asante</div>
+        <div class="meta">Midfielder · 19 · Accra, Ghana</div>
+        <p class="bio" style="margin:0">Left-footed playmaker. Two assists in last season’s regional cup final. Tap pitch to open video player.</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>The honest pathway</h2>
+    <p class="lead">Four clear steps from your local pitch to a legitimate trial.</p>
+    <ol class="steps">
+      <li><b>Record real minutes</b><span>Upload highlights or a full half from your phone.</span></li>
+      <li><b>Build a verified profile</b><span>Add position, foot, height, club history, and coach email.</span></li>
+      <li><b>Stay in-app &amp; safe</b><span>Only verified clubs can message you. Never pay a trial fee.</span></li>
+      <li><b>Trial with paperwork</b><span>Travel only with a written club invite and official visa info.</span></li>
+    </ol>
+  </section>
+
+  <section id="try">
+    <h2>Open Trial Platform</h2>
+    <p class="lead">Browse talent, watch clips, publish your profile with a real video file or link, and check club verification.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-discover" aria-selected="true">Club view</button>
+      <button class="tab" role="tab" id="t-create" aria-selected="false">Player view</button>
+      <button class="tab" role="tab" id="t-messages" aria-selected="false">Messages</button>
+      <button class="tab" role="tab" id="t-clubs" aria-selected="false">Clubs</button>
+      <button class="tab" role="tab" id="t-guide" aria-selected="false">Guide</button>
+    </div>
+
+    <div id="p-discover">
+      <div class="filters">
+        <label>Max age<input id="q-age" type="number" min="14" placeholder="Any"></label>
+        <label>Foot<select id="q-foot"><option>Any</option><option>Right</option><option>Left</option><option>Both</option></select></label>
+        <label>Country<input id="q-country" placeholder="Any"></label>
+        <label style="display:flex;align-items:center;gap:6px;padding-bottom:8px"><input type="checkbox" id="q-ver" style="width:auto;margin:0">Verified only</label>
+        <label style="display:flex;align-items:center;gap:6px;padding-bottom:8px"><input type="checkbox" id="q-av" style="width:auto;margin:0">Open to trials</label>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div id="p-create" hidden>
+      <div class="form">
+        <div class="fields">
+          <label class="full">Full name<input id="f-name" value="Your Name" maxlength="40"></label>
+          <label>Age<input id="f-age" type="number" min="14" max="45" value="18"></label>
+          <label>Position<select id="f-pos"><option>Goalkeeper</option><option>Defender</option><option selected>Midfielder</option><option>Forward</option></select></label>
+          <label>Country<input id="f-country" value="Nigeria" maxlength="30"></label>
+          <label>Height (cm)<input id="f-h" type="number" min="120" max="220" value="178"></label>
+          <label>Preferred foot<select id="f-foot"><option>Right</option><option>Left</option><option>Both</option></select></label>
+          <label>Team &amp; league<input id="f-team" placeholder="e.g. Lagos Youth XI"></label>
+          <label>Matches played<input id="f-m" type="number" min="0" value="0"></label>
+          <label class="full">Short bio<textarea id="f-bio" maxlength="160">Quick, composed on the ball, and always looking for the forward pass.</textarea></label>
+          <label class="full">Coach/club reference email<input id="f-ref" type="email" placeholder="coach@club.org"></label>
+          <label class="full">Highlight video link (YouTube, Vimeo, or .mp4 URL)<input id="f-vid" placeholder="https://youtube.com/watch?v=..."></label>
+          <label class="full">OR choose video file from your phone<input type="file" id="f-file" accept="video/*"></label>
+          <div class="full" id="up-wrap" hidden>
+            <div class="meta" id="up-info"></div>
+            <div class="bar"><i id="up-bar"></i></div>
+          </div>
+          <label class="full" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="f-av" checked style="width:auto;margin:0">Available for trials</label>
+          <div class="full" id="minor" hidden>
+            <label>Parent or guardian name<input id="f-gn" maxlength="40"></label>
+            <label style="margin-top:8px;display:flex;align-items:center;gap:8px"><input type="checkbox" id="f-gc" style="width:auto;margin:0">Guardian agrees to this profile</label>
+          </div>
+          <div class="full"><button class="btn flood" id="publish" type="button">Publish profile with video</button></div>
+        </div>
+        <div>
+          <div class="meta" style="margin-bottom:6px">Live preview (what clubs see)</div>
+          <div id="preview"></div>
+          <div id="strength" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="p-messages" hidden>
+      <p class="meta">All conversations stay inside Open Trial so you have proof if anything feels suspicious.</p>
+      <div id="thread"></div>
+      <label>Reply<textarea id="m-in" placeholder="Write a reply..."></textarea></label>
+      <div id="draft-warn"></div>
+      <button class="btn flood sm" id="m-send" type="button" style="margin-top:8px">Send message</button>
+    </div>
+
+    <div id="p-clubs" hidden>
+      <p class="lead">Clubs get a green badge only after registration, official website, and staff contact are checked.</p>
+      <div class="clubs" id="clubs"></div>
+    </div>
+
+    <div id="p-guide" hidden>
+      <p class="lead">Essential answers to protect your career before accepting any trial.</p>
+      <details><summary>Can a club charge me for a trial?</summary><p>Legitimate clubs do not charge fees to assess you. Be wary of anyone asking for upfront money for trials, kits, or visas.</p></details>
+      <details><summary>What paperwork is normal?</summary><p>A written invitation on club letterhead, a named staff contact listed on the club’s official site, and visa steps from that country’s official immigration portal.</p></details>
+      <details><summary>I’m under 18. What changes?</summary><p>FIFA tightly restricts international transfers for minors. Involve a parent or guardian in every message and never travel alone.</p></details>
+      <details><summary>What are the biggest red flags?</summary><p>Asking for wire/crypto/gift cards, moving the chat to WhatsApp or Telegram, promising a contract before watching you play, or rushing you to pay.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built to stop scams</h2>
+    <p class="lead">Protecting aspiring players is the core mission of Open Trial.</p>
+    <div class="safe">
+      <div><b>Zero fees for players</b><span>Profiles and clips are completely free. Never pay to be seen.</span></div>
+      <div><b>Verified clubs only</b><span>Unverified accounts cannot initiate messages with players.</span></div>
+      <div><b>On-record chat</b><span>Every message is scanned for payment &amp; off-app red flags.</span></div>
+      <div><b>Report fake agents</b><span>Flag suspicious accounts in one tap.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Open Trial · Prototype for aspiring players</span>
+    <button class="btn danger sm" id="open-report" type="button">Report a scam</button>
+  </footer>
+</div>
+
+<!-- Video Player Modal -->
+<div class="modal-bg" id="vid-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+    <div class="modal-hdr">
+      <div>
+        <h3 id="vm-title">Player Clip</h3>
+        <div class="meta" id="vm-meta"></div>
+      </div>
+      <button class="btn ghost sm" id="vm-close" type="button">Close</button>
+    </div>
+    <div class="vid-box" id="vm-box"></div>
+    <div class="vid-controls">
+      <button class="btn ghost sm" id="vm-share" type="button">Copy player link</button>
+      <button class="btn flood sm" id="vm-load-btn" type="button">Load video from phone</button>
+      <input type="file" id="vm-file" accept="video/*" hidden>
+      <select id="vm-speed" aria-label="Playback speed" style="width:auto;margin:0;padding:6px 10px;font-size:13px">
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+      </select>
+    </div>
+    <p class="bio" id="vm-bio" style="margin:0"></p>
+  </div>
+</div>
+
+<!-- Report Scam Modal -->
+<div class="modal-bg" id="rep-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="modal-hdr">
+      <h3 id="rm-title">Report a Fake Agent / Scam</h3>
+      <button class="btn ghost sm" id="rm-close" type="button">Close</button>
+    </div>
+    <label>Account or name<input id="rep-name" placeholder="e.g. Scout Agency 77"></label>
+    <label style="margin-top:10px">Where did they contact you?<input id="rep-chan" placeholder="WhatsApp, Instagram, Email..."></label>
+    <label style="margin-top:10px">What happened?<textarea id="rep-det" placeholder="Describe any fee request or suspicious offer..."></textarea></label>
+    <button class="btn danger" id="rep-send" type="button" style="margin-top:12px">Submit report</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var players=[
+  {n:"Kwame Asante",a:19,p:"Midfielder",c:"Ghana",h:178,f:"Left",b:"Left-footed playmaker. Two assists in last season’s regional cup final.",d:"0:48",v:1,full:1,t:"Hearts Academy",m:24,av:1,vid:""},
+  {n:"Tiago Ramos",a:21,p:"Forward",c:"Brazil",h:183,f:"Right",b:"Runs in behind and finishes with both feet. 17 goals in a state league.",d:"1:05",v:1,full:0,t:"Santos Juniors",m:30,av:1,vid:""},
+  {n:"Idris Bello",a:18,p:"Defender",c:"Nigeria",h:188,f:"Right",b:"Strong in the air, comfortable bringing the ball out from the back.",d:"0:52",v:0,full:1,t:"Lagos Youth XI",m:18,av:0,vid:""},
+  {n:"Samuel Okoro",a:20,p:"Goalkeeper",c:"Kenya",h:194,f:"Right",b:"Commands the box and starts attacks quickly with accurate throws.",d:"0:40",v:1,full:1,t:"Nairobi City U21",m:22,av:1,vid:""},
+  {n:"Mateo Quispe",a:19,p:"Midfielder",c:"Peru",h:172,f:"Both",b:"Tireless in the middle, wins the ball back and finds the quick pass.",d:"0:57",v:0,full:0,t:"Lima Sports Club",m:15,av:1,vid:""}
+];
+var filter="All",short={},localVidURL="",activeIdx=0;
+var RX=/\b(fee|fees|pay|payment|deposit|wire|western union|moneygram|bank|crypto|gift card|whatsapp|telegram)\b/i;
+var $=function(i){return document.getElementById(i)};
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2400)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function stat(v,l){var d=el("div");d.appendChild(el("b",null,v));d.appendChild(document.createTextNode(l));return d}
+
+function toEmbed(url){
+  if(!url)return null;
+  var yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+  if(yt)return "https://www.youtube.com/embed/"+yt[1]+"?rel=0";
+  var vm=url.match(/vimeo\.com\/(\d+)/);
+  if(vm)return "https://player.vimeo.com/video/"+vm[1];
+  return null;
+}
+
+function card(p,idx,isPreview){
+  var c=el("div","card");
+  var v=el("button","pitch");v.style.aspectRatio="16/9";
+  if(p.vid)v.appendChild(el("span","tag-vid","Video Ready"));
+  v.appendChild(el("span","play"));
+  v.appendChild(el("span","dur",p.d||"0:45"));
+  if(!isPreview)v.onclick=function(){openVideoModal(idx)};
+  c.appendChild(v);
+  var b=el("div","body"),r=el("div");
+  if(p.v)r.appendChild(el("span","badge g","Verified stats"));
+  if(p.full)r.appendChild(el("span","badge","Full half"));
+  if(p.av)r.appendChild(el("span","badge m","Open to trials"));
+  if(p.g)r.appendChild(el("span","badge m","Guardian consent"));
+  b.appendChild(r);
+  b.appendChild(el("div","name",p.n));
+  b.appendChild(el("div","meta",p.p+" · "+p.a+" · "+p.c+(p.t?" · "+p.t:"")));
+  var s=el("div","stats");s.appendChild(stat(p.h+" cm","Height"));s.appendChild(stat(p.f,"Foot"));if(p.m)s.appendChild(stat(p.m,"Matches"));
+  b.appendChild(s);
+  b.appendChild(el("p","bio",p.b));
+  if(!isPreview){
+    var act=el("div","card-actions");
+    var wBtn=el("button","btn flood sm","Watch clip");wBtn.onclick=function(){openVideoModal(idx)};
+    var sBtn=el("button","btn sm "+(short[idx]?"":"ghost"),short[idx]?"Shortlisted":"Shortlist");
+    sBtn.onclick=function(){short[idx]=!short[idx];toast(short[idx]?"Added to shortlist":"Removed from shortlist");renderGrid();renderChips()};
+    act.appendChild(wBtn);act.appendChild(sBtn);b.appendChild(act);
+  }
+  c.appendChild(b);return c;
+}
+
+function renderGrid(){
+  var g=$("grid");g.textContent="";var n=0,ma=+$("q-age").value,ft=$("q-foot").value,co=$("q-country").value.trim().toLowerCase();
+  players.forEach(function(p,i){
+    if(filter!=="All"&&p.p!==filter)return;
+    if(ma&&p.a>ma)return;
+    if(ft!=="Any"&&p.f!==ft&&p.f!=="Both")return;
+    if(co&&p.c.toLowerCase().indexOf(co)<0)return;
+    if($("q-ver").checked&&!p.v)return;
+    if($("q-av").checked&&!p.av)return;
+    n++;g.appendChild(card(p,i,false));
+  });
+  if(!n)g.appendChild(el("p","lead","No players match these filters."));
+}
+
+function renderChips(){
+  var w=$("chips");w.textContent="";
+  ["All","Goalkeeper","Defender","Midfielder","Forward"].forEach(function(x){
+    var b=el("button","chip",x);b.setAttribute("aria-pressed",filter===x);
+    b.onclick=function(){filter=x;renderChips();renderGrid()};w.appendChild(b);
+  });
+  var k=Object.keys(short).filter(function(i){return short[i]}).length;
+  w.appendChild(el("span","count",k+" shortlisted"));
+}
+
+function openVideoModal(idx){
+  activeIdx=idx;var p=players[idx];if(!p)return;
+  $("vm-title").textContent=p.n;
+  $("vm-meta").textContent=p.p+" · "+p.a+" · "+p.c+(p.t?" · "+p.t:"");
+  $("vm-bio").textContent=p.b;
+  renderVideoPlayer(p.vid);
+  $("vid-modal").hidden=false;
+}
+
+function renderVideoPlayer(src){
+  var box=$("vm-box");box.textContent="";
+  var embed=toEmbed(src);
+  if(embed){
+    var fr=document.createElement("iframe");fr.src=embed;fr.allow="autoplay; fullscreen; picture-in-picture";fr.allowFullscreen=true;box.appendChild(fr);
+  }else if(src){
+    var vd=document.createElement("video");vd.src=src;vd.controls=true;vd.playsInline=true;vd.playbackRate=Number($("vm-speed").value)||1;vd.id="active-video";box.appendChild(vd);
+  }else{
+    var ph=el("div","vid-placeholder");
+    ph.appendChild(el("b",null,"No video linked yet"));
+    ph.appendChild(el("div","meta","Tap “Load video from phone” below to preview any local match clip right here."));
+    box.appendChild(ph);
+  }
+}
+
+$("vm-close").onclick=function(){$("vm-modal").hidden=true;$("vm-box").textContent=""};
+$("vm-load-btn").onclick=function(){$("vm-file").click()};
+$("vm-file").onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var u=URL.createObjectURL(f);players[activeIdx].vid=u;renderVideoPlayer(u);renderGrid();toast("Loaded "+f.name);
+};
+$("vm-speed").onchange=function(){var v=$("active-video");if(v)v.playbackRate=Number(this.value)||1};
+$("vm-share").onclick=function(){
+  var p=players[activeIdx];
+  var txt=p.n+" ("+p.p+", "+p.c+") on Open Trial — "+window.location.href;
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("Player link copied")},function(){toast("Copy ready: "+p.n)});
+  else toast("Share: "+p.n);
+};
+
+function cur(){
+  var a=+$("f-age").value||18,t=$("f-team").value.trim(),m=+$("f-m").value||0;
+  var vidUrl=localVidURL||$("f-vid").value.trim();
+  return{n:$("f-name").value||"Your Name",a:a,p:$("f-pos").value,c:$("f-country").value||"Your country",h:$("f-h").value||"178",f:$("f-foot").value,b:$("f-bio").value,d:"0:45",t:t,m:m,v:!!(t&&m&&$("f-ref").value),full:0,av:$("f-av").checked,g:a<18&&$("f-gc").checked&&!!$("f-gn").value.trim(),vid:vidUrl};
+}
+
+function renderPreview(){
+  var p=cur(),v=$("preview");v.textContent="";v.appendChild(card(p,-1,true));
+  $("minor").hidden=p.a>=18;
+  var it=[["Name added",p.n!=="Your Name"],["Bio 30+ chars",p.b.length>=30],["Team & league",!!p.t],["Matches played",p.m>0],["Coach reference",!!$("f-ref").value],["Video added",!!p.vid]];
+  if(p.a<18)it.push(["Guardian consent",p.g]);
+  var d=it.filter(function(x){return x[1]}).length,w=$("strength");w.textContent="";
+  w.appendChild(el("b",null,"Profile strength: "+Math.round(d/it.length*100)+"%"));
+  var bar=el("div","bar"),i=el("i");i.style.width=Math.round(d/it.length*100)+"%";bar.appendChild(i);w.appendChild(bar);
+  var ul=el("ul","ck");it.forEach(function(x){ul.appendChild(el("li",x[1]?"ok":"",(x[1]?"✓ ":"○ ")+x[0]))});w.appendChild(ul);
+}
+
+$("f-file").onchange=function(){
+  var f=this.files[0];if(!f)return;
+  localVidURL=URL.createObjectURL(f);
+  $("up-wrap").hidden=false;
+  $("up-info").textContent=f.name+" ("+(f.size/1048576).toFixed(1)+" MB) ready for instant playback";
+  $("up-bar").style.width="100%";
+  renderPreview();
+  toast("Video attached to profile");
+};
+
+document.querySelectorAll("#p-create input,#p-create select,#p-create textarea").forEach(function(i){i.addEventListener("input",renderPreview)});
+["q-age","q-foot","q-country","q-ver","q-av"].forEach(function(i){$(i).addEventListener("input",renderGrid)});
+
+var TABS=["discover","create","messages","clubs","guide"];
+function show(t){TABS.forEach(function(k){$("p-"+k).hidden=k!==t;$("t-"+k).setAttribute("aria-selected",k===t)});if(t==="create")renderPreview()}
+TABS.forEach(function(k){$("t-"+k).onclick=function(){show(k)}});
+document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(){show(a.getAttribute("data-go"))})});
+
+$("publish").onclick=function(){
+  var p=cur();
+  if(p.a<18&&!p.g){toast("Guardian name & consent required under 18");return}
+  players.unshift(p);short={};filter="All";localVidURL="";renderChips();renderGrid();show("discover");toast("Profile published!");
+};
+
+var th=[
+  {from:"Brightwell FC",ok:1,t:"We watched your clip. Can you share a full half from a recent match?"},
+  {from:"Scout Agency 77",ok:0,t:"Great talent! Pay a $300 trial fee by wire and message me on WhatsApp to confirm."}
+];
+function rt(){
+  var w=$("thread");w.textContent="";
+  th.forEach(function(m){
+    var d=el("div","msg"+(m.me?" me":""));
+    if(m.me)d.textContent=m.t;
+    else{d.appendChild(el("b",null,m.from+(m.ok?" · Verified club":" · Not verified")));d.appendChild(el("div",null,m.t))}
+    w.appendChild(d);
+    if(!m.me&&RX.test(m.t)){
+      var x=el("div","warn","Scam warning: asks for money or moves chat off Open Trial. Do not send money.");
+      var r=el("button","btn danger sm","Report");r.onclick=function(){$("rep-modal").hidden=false};x.appendChild(r);w.appendChild(x);
+    }
+  });
+}
+$("m-in").addEventListener("input",function(){
+  var w=$("draft-warn");w.textContent="";
+  if(RX.test(this.value))w.appendChild(el("div","warn","Avoid sharing payment info or WhatsApp/Telegram numbers in chat."));
+});
+$("m-send").onclick=function(){
+  var v=$("m-in").value.trim();if(!v)return;
+  th.push({me:1,t:v});$("m-in").value="";$("draft-warn").textContent="";rt();toast("Message sent");
+};
+rt();
+
+var CL=[["Brightwell FC","England","2025",1],["Costa Verde SC","Portugal","2026",1],["Nordhavn IF","Denmark","2026",1],["Scout Agency 77","Unknown","2026",0]];
+CL.forEach(function(c){
+  var d=el("div","club");
+  d.appendChild(el("span","badge "+(c[3]?"g":"m"),c[3]?"Verified club":"Not verified"));
+  d.appendChild(el("div","name",c[0]));
+  d.appendChild(el("div","meta",c[1]+" · Since "+c[2]));
+  var u=el("ul","ck");
+  (c[3]?["✓ Registration checked","✓ Official website matched","✓ Staff contact confirmed"]:["○ Registration not found","○ No official website","○ Can’t message players"]).forEach(function(x){u.appendChild(el("li",c[3]?"ok":"",x))});
+  d.appendChild(u);$("clubs").appendChild(d);
+});
+
+$("open-report").onclick=function(){$("rep-modal").hidden=false};
+$("rm-close").onclick=function(){$("rep-modal").hidden=true};
+$("rep-send").onclick=function(){
+  if(!$("rep-name").value.trim()){toast("Enter an account or name");return}
+  $("rep-modal").hidden=true;$("rep-name").value="";$("rep-chan").value="";$("rep-det").value="";
+  toast("Report submitted. Thank you for protecting players.");
+};
+
+$("theme-btn").onclick=function(){
+  var curT=document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme",curT==="dark"?"light":"dark");
+};
+$("share-site").onclick=function(){
+  if(navigator.share)navigator.share({title:"Open Trial",text:"Get seen by verified football clubs—no trial fees.",url:window.location.href}).catch(function(){});
+  else toast("Copy your page link to share on social media");
+};
+
+var L={
+  en:["Let the clips do the talking.","Post your best minutes, build your profile, and get seen by verified clubs overseas. No agent fees, no pay-to-trial scams, no middleman.","Club view","Player view","Messages","Clubs","Guide"],
+  es:["Deja que los vídeos hablen.","Sube tus mejores minutos, crea tu perfil y que te vean clubes verificados. Sin comisiones ni estafas.","Vista de club","Vista de jugador","Mensajes","Clubes","Guía"],
+  pt:["Deixe os vídeos falarem.","Publique seus melhores minutos, crie seu perfil e seja visto por clubes verificados. Sem taxas nem golpes.","Visão do clube","Visão do jogador","Mensagens","Clubes","Guia"],
+  fr:["Laissez vos vidéos parler.","Publiez vos meilleures minutes, créez votre profil et soyez vu par des clubs vérifiés. Aucun frais ni arnaque.","Vue club","Vue joueur","Messages","Clubs","Guide"]
+};
+$("lang").onchange=function(){
+  var l=L[this.value];
+  document.querySelector(".hero h1").textContent=l[0];
+  document.querySelector(".hero p").textContent=l[1];
+  ["t-discover","t-create","t-messages","t-clubs","t-guide"].forEach(function(id,i){$(id).textContent=l[i+2]});
+};
+
+renderChips();renderGrid();
+</script>
+</body>
+</html>
